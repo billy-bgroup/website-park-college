@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a3a2f">
+  <title>PARK COLLEGE | 九龍塘頂級豪宅</title>
+  <meta name="description" content="Park College 是位於九龍塘衙前圍道 57A 號的全新奢華現樓住宅發展項目。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://img.icons8.com/?size=100&id=0T3OMyArQLw9&format=png&color=000000">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #1c1917;
+      background: #fff;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: #1a3a2f;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    @media (min-width: 768px) {
+      .header-inner { height: 80px; padding: 0 32px; }
+    }
+    @media (min-width: 1024px) {
+      .header-inner { padding: 0 48px; }
+    }
+    .site-logo { height: 32px; width: auto; }
+    @media (min-width: 768px) {
+      .site-logo { height: 40px; }
+    }
+
+    /* Desktop nav */
+    .desktop-nav { display: none; gap: 32px; align-items: center; }
+    @media (min-width: 768px) { .desktop-nav { display: flex; } }
+    .desktop-nav a {
+      color: rgba(255,255,255,0.9);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .desktop-nav a:hover { color: #c9a962; }
+
+    /* Mobile menu button */
+    .menu-btn {
+      display: flex;
+      padding: 8px;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .menu-btn:hover { color: #c9a962; }
+    @media (min-width: 768px) { .menu-btn { display: none; } }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: #1a3a2f;
+      padding: 16px 24px 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 49;
+    }
+    .mobile-nav.open { display: flex; flex-direction: column; gap: 12px; }
+    .mobile-nav a {
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: #c9a962; }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 60vh;
+      margin-top: 64px;
+      overflow: hidden;
+      background: #1a3a2f;
+    }
+    @media (min-width: 768px) {
+      .hero { height: 80vh; margin-top: 80px; }
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2), transparent, rgba(0,0,0,0.4));
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 48px 0; }
+    @media (min-width: 768px) { section { padding: 80px 0; } }
+    section.cta-section { padding: 48px 0; }
+    @media (min-width: 768px) { section.cta-section { padding: 80px 0; } }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+    @media (min-width: 1024px) { .container { padding: 0 48px; } }
+    .container-sm {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px) { .container-sm { padding: 0 32px; } }
+
+    .text-center { text-align: center; }
+
+    /* Section label */
+    .section-label {
+      display: block;
+      color: #c9a962;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a3a2f;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) { .section-title { font-size: 48px; } }
+    .section-title-light { color: #fff; }
+
+    /* ===== CTA SECTION (white) ===== */
+    .cta-section {
+      background: #fff;
+    }
+    .cta-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1c1917;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    @media (min-width: 768px) {
+      .cta-title { font-size: 36px; }
+    }
+    .cta-subtitle {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a3a2f;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) {
+      .cta-subtitle { font-size: 24px; }
+    }
+    .cta-text {
+      font-size: 16px;
+      color: #78716c;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    @media (min-width: 768px) { .cta-text { font-size: 18px; } }
+    .cta-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #1a3a2f;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 768px) { .cta-label { font-size: 18px; } }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 16px;
+      line-height: 1;
+    }
+    @media (min-width: 768px) { .btn { font-size: 18px; } }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover { background: #20bd5a; }
+    .btn-primary {
+      background: #1a3a2f;
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(26,58,47,0.3);
+    }
+    .btn-primary:hover { background: #143025; }
+    .btn-gold {
+      background: #c9a962;
+      color: #1c1917;
+      box-shadow: 0 8px 16px rgba(201,169,98,0.3);
+    }
+    .btn-gold:hover { background: #b8984f; }
+
+    .btn-lg { padding: 16px 40px; }
+    .btn-icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-icon-lg { width: 24px; height: 24px; }
+
+    /* ===== ABOUT SECTION (light beige) ===== */
+    .about-section { background: #f5f5f4; }
+    .about-grid {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+    }
+    .about-image-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    @media (min-width: 1024px) { .about-image-wrap { aspect-ratio: 3/4; } }
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-text h2 { margin-top: 16px; }
+    .about-desc {
+      font-size: 18px;
+      color: #78716c;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-desc:last-of-type { margin-bottom: 32px; }
+
+    /* Stat cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .stat-label {
+      font-size: 14px;
+      color: #78716c;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a3a2f;
+    }
+
+    /* ===== LOCATION SECTION ===== */
+    .location-section {
+      position: relative;
+    }
+    .location-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .location-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .location-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,58,47,0.85);
+    }
+    .location-content {
+      position: relative;
+      z-index: 10;
+    }
+    .location-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Location feature cards */
+    .loc-cards {
+      display: grid;
+      gap: 24px;
+      margin: 48px 0;
+    }
+    @media (min-width: 640px) { .loc-cards { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .loc-cards { grid-template-columns: repeat(4, 1fr); } }
+    .loc-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+    .loc-card:hover { background: rgba(255,255,255,0.15); }
+    .loc-icon {
+      width: 40px;
+      height: 40px;
+      color: #c9a962;
+      margin-bottom: 16px;
+    }
+    .loc-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .loc-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    /* ===== INTERIOR SECTION ===== */
+    .interior-section { background: #fff; }
+    .interior-subtitle {
+      font-size: 18px;
+      color: #78716c;
+      max-width: 768px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+    }
+
+    .interior-grid {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    @media (min-width: 768px) { .interior-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .interior-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .interior-card .img-wrap {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .interior-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .interior-card:hover img { transform: scale(1.05); }
+    .interior-card .gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      pointer-events: none;
+    }
+    .interior-card .label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px;
+    }
+    .interior-card .label h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ===== PRICE SECTION ===== */
+    .price-section { background: #f5f5f4; }
+    .price-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 768px) { .price-card { padding: 48px; } }
+    .price-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .price-card-header svg {
+      width: 32px;
+      height: 32px;
+      color: #c9a962;
+    }
+    .price-card-header span {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a3a2f;
+    }
+    @media (min-width: 768px) { .price-card-header span { font-size: 24px; } }
+    .price-coming {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a3a2f;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) { .price-coming { font-size: 40px; } }
+    .price-note {
+      color: #78716c;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #1a3a2f;
+      color: #fff;
+      padding-bottom: 96px;
+    }
+    @media (min-width: 768px) { .site-footer { padding-bottom: 32px; } }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    @media (min-width: 768px) { .footer-inner { padding: 48px 32px; } }
+    .footer-phone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+    .footer-phone svg { width: 20px; height: 20px; color: #c9a962; }
+    .footer-phone a { color: #c9a962; }
+    .footer-phone a:hover { text-decoration: underline; }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 32px;
+    }
+    .footer-disclaimer-title {
+      color: #c9a962;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .footer-disclaimer {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      max-width: 896px;
+      margin: 0 auto;
+    }
+    .footer-disclaimer p { margin-bottom: 16px; }
+    .footer-disclaimer p:last-child { margin-bottom: 0; }
+    .footer-copyright {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 32px;
+      padding-top: 32px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ===== FLOATING BUTTONS (PC) ===== */
+    .float-buttons-pc {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .float-buttons-pc { display: flex; } }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .float-btn:hover { transform: translateY(-2px); }
+    .float-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .float-btn-wa { background: #25D366; }
+    .float-btn-wa:hover { background: #20bd5a; }
+    .float-btn-phone { background: #1a3a2f; }
+    .float-btn-phone:hover { background: #143025; }
+
+    /* ===== MOBILE BOTTOM BAR ===== */
+    .mobile-bottom-bar {
+      display: flex;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 50;
+    }
+    @media (min-width: 768px) { .mobile-bottom-bar { display: none; } }
+    .mobile-bottom-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 14px;
+    }
+    .mobile-bottom-bar a svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .mobile-bottom-wa { background: #25D366; }
+    .mobile-bottom-phone { background: #1a3a2f; }
+
+    /* ===== RESPONSIVE HELPERS ===== */
+    .hide-mobile { display: none; }
+    @media (min-width: 768px) { .hide-mobile { display: block; } }
+    .show-mobile { display: block; }
+    @media (min-width: 768px) { .show-mobile { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#">
+        <img class="site-logo" src="https://thisismypage6.wordpress.com/wp-content/uploads/2026/05/parkcollege-logo-1-1.png" alt="Park College Logo" width="180" height="40">
+      </a>
+      <nav class="desktop-nav">
+        <a href="#about">項目簡介</a>
+        <a href="#location">地理位置</a>
+        <a href="#interior">室內設計</a>
+        <a href="#price">價單</a>
+        <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer">聯絡我們</a>
+      </nav>
+      <button class="menu-btn" onclick="toggleMobileMenu()" aria-label="開啟選單">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#about" onclick="toggleMobileMenu()">項目簡介</a>
+      <a href="#location" onclick="toggleMobileMenu()">地理位置</a>
+      <a href="#interior" onclick="toggleMobileMenu()">室內設計</a>
+      <a href="#price" onclick="toggleMobileMenu()">價單</a>
+      <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()">聯絡我們</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <img class="hero-img" src="hero-banner.jpg" alt="Park College 九龍塘景觀">
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="container-sm text-center">
+      <h2 class="cta-title">搶先體驗豪華示範單位</h2>
+      <h3 class="cta-subtitle">優先登記參觀示範單位</h3>
+      <p class="cta-text">當示範單位開放參觀後，銷售部會優先安排已登記人士參觀示範單位。</p>
+      <p class="cta-label">線上索取價單及平面圖</p>
+      <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon-lg">
+          <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+        </svg>
+        <span>立即登記</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <img src="building.jpg" alt="Park College 大廈外觀" loading="lazy">
+        </div>
+        <div class="about-text">
+          <span class="section-label">項目簡介</span>
+          <h2 class="section-title">PARK COLLEGE</h2>
+          <p class="about-desc">Park College 是位於九龍塘衙前圍道 57A 號的全新奢華現樓住宅發展項目。項目由 1 座低密度住宅大廈組成，共提供 11 個珍稀大宅單位。</p>
+          <p class="about-desc">項目的靈魂在於其極高私隱度的特色大宅設計。室內涵蓋「3房2套」標準分層、地下連花園複式（Garden Villa）以及頂層連天台複式（Duplex）。設計團隊透過超高樓底與頂級用料，打破了傳統豪宅的刻板，轉而追求一種極具尊貴感的精品大宅體驗。</p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <p class="stat-label">單位數目</p>
+              <p class="stat-value">11 個</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">實用面積</p>
+              <p class="stat-value">1,390 - 3,060 平方呎</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">樓宇座數</p>
+              <p class="stat-value">1 座</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">物業類型</p>
+              <p class="stat-value">低密度豪宅</p>
+            </div>
+          </div>
+          <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+            </svg>
+            <span>聯絡銷售部</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION SECTION ===== -->
+  <section id="location" class="location-section">
+    <div class="location-bg">
+      <img src="location-bg.png" alt="Park College 入口">
+      <div class="location-bg-overlay"></div>
+    </div>
+    <div class="container location-content">
+      <div class="text-center">
+        <span class="section-label">地理位置</span>
+        <h2 class="section-title section-title-light">九龍塘核心衙前圍道</h2>
+        <p class="location-subtitle">位於九龍塘衙前圍道 57A 號，坐落於傳統一線豪宅地段</p>
+      </div>
+      <div class="loc-cards">
+        <div class="loc-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loc-icon">
+            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <h3>九龍塘核心地段</h3>
+          <p>坐落於傳統一線豪宅地段，鄰近九龍塘核心生活圈</p>
+        </div>
+        <div class="loc-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loc-icon">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+          </svg>
+          <h3>交通便捷</h3>
+          <p>駕車前往港鐵九龍塘站或旺角東站均非常便捷</p>
+        </div>
+        <div class="loc-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loc-icon">
+            <path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>
+          </svg>
+          <h3>高端購物</h3>
+          <p>鄰近「九龍城廣場」及「又一城」商場，日常高端購物與飲食一應俱全</p>
+        </div>
+        <div class="loc-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loc-icon">
+            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+          </svg>
+          <h3>頂級校網</h3>
+          <p>坐擁全港極具價值的 41 小學校網，完美滿足頂級家族對下一代教育的頂尖追求</p>
+        </div>
+      </div>
+      <div class="text-center">
+        <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+            <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+          </svg>
+          <span>聯絡銷售部</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERIOR SECTION ===== -->
+  <section id="interior" class="interior-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">室內設計</span>
+        <h2 class="section-title">頂級戶型設計</h2>
+        <p class="interior-subtitle">室內涵蓋「3房2套」標準分層、地下連花園複式（Garden Villa）以及頂層連天台複式（Duplex）。設計團隊透過超高樓底與頂級用料，打造極具尊貴感的精品大宅體驗。</p>
+      </div>
+      <div class="interior-grid">
+        <div class="interior-card">
+          <div class="img-wrap">
+            <img src="interior-lobby.jpg" alt="Park College 豪華大堂">
+          </div>
+          <div class="gradient"></div>
+          <div class="label">
+            <h3>尊貴大堂</h3>
+          </div>
+        </div>
+        <div class="interior-card">
+          <div class="img-wrap">
+            <img src="interior-kitchen.jpg" alt="Park College 廚房">
+          </div>
+          <div class="gradient"></div>
+          <div class="label">
+            <h3>現代廚房</h3>
+          </div>
+        </div>
+        <div class="interior-card">
+          <div class="img-wrap">
+            <img src="interior-bathroom.jpg" alt="Park College 浴室">
+          </div>
+          <div class="gradient"></div>
+          <div class="label">
+            <h3>豪華浴室</h3>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+            <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+          </svg>
+          <span>聯絡銷售部</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICE SECTION ===== -->
+  <section id="price" class="price-section">
+    <div class="container-sm text-center">
+      <span class="section-label">價單資訊</span>
+      <h2 class="section-title">PARK COLLEGE 價單</h2>
+      <div class="price-card">
+        <div class="price-card-header">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+            <path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+          </svg>
+          <span>PARK COLLEGE 價單參考</span>
+        </div>
+        <p class="price-coming">Coming Soon</p>
+        <p class="price-note">以上價單有機會不是最新版本，請聯繫銷售獲取新價單資訊</p>
+        <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+            <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+          </svg>
+          <span>索取最新價單</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-phone">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+        </svg>
+        <span>查詢熱線：</span>
+        <a href="tel:+85268568028">6856 8028</a>
+      </div>
+      <hr class="footer-divider">
+      <h3 class="footer-disclaimer-title">免責聲明</h3>
+      <div class="footer-disclaimer">
+        <p>本宣傳旨在提供更多一手新盤資料及圖片檔案服務只供閱覽；不聲明或保證所提供訊息的準確性和完整性。在撰寫本廣告時，雖已作出合理和謹慎的考慮，對資料的完整和準確性恕不保證、明示或暗示絕對無誤。本網頁並不是發展項目之官方網站網頁。本廣告內的圖片與發展商的樓盤並無任何關係。準買家如欲了解發展項目詳情，請參閱售樓說明書。資料有可能出現售價、現金或其他條件上的改動，或撤回而不經提前通知，並可能受特別條款約束。因使用此資料而直接或間接引致的損失或損毀。本公司恕不負責。本網站内所有内容包括一手新盤資料，僅供參考和借鑒，物業資料，一切以發展商最新公布為準。本頁面所提到房屋面積如無特別標示，均指實用面積。客戶應自行確保資料或，内容的完整性和準確性。所載資料僅供參考，並不構成要約或合約一部份。如有需要，客戶應自行咨詢相關法律出及/或專業意見。</p>
+        <p>本廣告/宣傳資料內載列的相片、圖像、繪圖或素描顯示純屬畫家對有關發展項目之想像。有關相片、圖像、繪圖或素描並非按照比例繪畫及/或可能經過電腦修飾處理。準買家如欲了解發展項目的詳情，請參閱售樓說明書。賣方亦建議準買家到有關發展地盤作實地考察，以對該發展地盤、其周邊地區環境及附近的公共設施有較佳了解。</p>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 properties-hk.com All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PC FLOATING BUTTONS ===== -->
+  <div class="float-buttons-pc">
+    <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="float-btn float-btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="tel:+85268568028" class="float-btn float-btn-phone">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+      </svg>
+      <span>6856 8028</span>
+    </a>
+  </div>
+
+  <!-- ===== MOBILE BOTTOM BAR ===== -->
+  <div class="mobile-bottom-bar">
+    <a href="https://api.whatsapp.com/send/?phone=85268568028&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%99%BB%E8%A8%98%E5%8F%83%E8%A7%80%E7%A4%BA%E7%AF%84%E5%96%AE%E4%BD%8D%E5%8F%8A%E9%A0%98%E5%8F%96%E5%B9%B3%E9%9D%A2%E5%9C%96%E3%80%8CPARK%20COLLEGE%E3%80%8D&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="mobile-bottom-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="tel:+85268568028" class="mobile-bottom-phone">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+      </svg>
+      <span>6856 8028</span>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      nav.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
